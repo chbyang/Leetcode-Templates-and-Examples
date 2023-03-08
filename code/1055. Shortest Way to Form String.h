@@ -10,6 +10,7 @@ Input: source = "abc", target = "acdbc"
 Output: -1
 */
 
+/*two points*/
 int shortestWay(string source, string target) {
     int n=source.size(),m=target.size();
     vector<int> visited(26,0);
@@ -22,4 +23,28 @@ int shortestWay(string source, string target) {
         pos++;
     }
     return (pos+n-1)/n;
+}
+
+/*upper_bound*/
+
+int shortestWay(string source, string target) {
+    unordered_map<char,vector<int>> positions;
+    for(int i=0;i<source.size();i++){
+        positions[source[i]].push_back(i);
+    }
+    int res=0, prev=-1;
+    unordered_map<char, int> used;
+    for(int i=0;i<target.size();i++){
+        char cur=target[i];
+        if(positions[cur].empty()) return -1;
+        auto find=upper_bound(positions[cur].begin(), positions[cur].end(),prev);
+        if(find == positions[cur].end()){
+            prev=positions[cur][0];
+            res++;
+        } else{
+            prev=*find;
+        }
+    }
+    if(prev!=-1) res++;
+    return res;
 }
