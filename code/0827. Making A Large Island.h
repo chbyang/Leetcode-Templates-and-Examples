@@ -1,4 +1,11 @@
 /*
+You are given an n x n binary matrix grid. You are allowed to change at most one 0 to be 1.
+
+Return the size of the largest island in grid after applying this operation.
+
+An island is a 4-directionally connected group of 1s.
+
+
 In a 2D grid of 0s and 1s, we change at most one 0 to a 1.
 After, what is the size of the largest island? (An island is a 4-directionally connected group of 1s).
 01111
