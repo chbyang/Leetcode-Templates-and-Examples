@@ -34,3 +34,40 @@ Constraints:
 1 <= arr.length <= 5 * 104
 -108 <= arr[i] <= 108
 */
+
+int minJumps(vector<int>& arr) {
+    int n=arr.size();
+    unordered_map<int, vector<int>> pos;
+    for(int i=0;i<arr.size();i++){
+        pos[arr[i]].push_back(i);
+    }
+    vector<int>visited(n,-1);
+    visited[0]=0;
+    queue<pair<int,int>> q;
+    q.push({0,0});
+    while(!q.empty()){
+        auto cur=q.front();
+        q.pop();
+        int step=cur.first, idx=cur.second;
+        if(idx==n-1) return step;
+        if(idx>0 && visited[idx-1]==-1){
+            q.push({step+1,idx-1});
+            visited[idx-1]=step+1;
+        }
+        if(idx<n-1 && visited[idx+1]==-1){
+            q.push({step+1,idx+1});
+            visited[idx+1]=step+1;
+        }
+        for(const auto& i: pos[arr[idx]]){
+            if(i!=idx && visited[i]==-1){
+                q.push({step+1,i});
+                visited[i]=step+1;
+            }
+        }
+        // if don't erase, while most elements are equal. maybe n^2
+        if(pos.count(arr[idx])){
+            pos.erase(arr[idx]);
+        }
+    }
+    return -1;
+}
