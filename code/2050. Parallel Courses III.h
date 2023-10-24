@@ -9,10 +9,7 @@ Return the minimum number of months needed to complete all the courses.
 
 Note: The test cases are generated such that it is possible to complete every course (i.e., the graph is a directed acyclic graph).
 
- 
-
 Example 1:
-
 
 Input: n = 3, relations = [[1,3],[2,3]], time = [3,2,5]
 Output: 8
@@ -22,7 +19,6 @@ Course 1 takes 3 months and course 2 takes 2 months to complete respectively.
 Thus, the earliest time we can start course 3 is at month 3, and the total time required is 3 + 5 = 8 months.
 Example 2:
 
-
 Input: n = 5, relations = [[1,5],[2,5],[3,5],[3,4],[4,5]], time = [1,2,3,4,5]
 Output: 12
 Explanation: The figure above represents the given graph and the time required to complete each course.
@@ -31,7 +27,6 @@ You can complete them after 1, 2, and 3 months respectively.
 Course 4 can be taken only after course 3 is completed, i.e., after 3 months. It is completed after 3 + 4 = 7 months.
 Course 5 can be taken only after courses 1, 2, 3, and 4 have been completed, i.e., after max(1,2,3,7) = 7 months.
 Thus, the minimum time needed to complete all the courses is 7 + 5 = 12 months.
- 
 
 Constraints:
 
@@ -46,37 +41,34 @@ time.length == n
 The given graph is a directed acyclic graph.
 */
 
-class Solution {
-public:
-    int minimumTime(int n, vector<vector<int>>& relations, vector<int>& time) {
-        // topological sort + dp;
-        vector<int> indegree(n);
-        vector<int> max_time=time;
-        vector<vector<int>> graph(n);
-        for(const auto& edge: relations){
-            indegree[edge[1]-1]++;
-            graph[edge[0]-1].push_back(edge[1]-1);
-        }
-        queue<int> q;
-        for(int i=0;i<n;i++){
-            if(indegree[i]==0){
-                q.push(i);
-            }
-        }
-        int res=0;
-        while(!q.empty()){
-            int m=q.size();
-            for(int i=0;i<m;i++){
-                for(const auto& next: graph[q.front()]){
-                    max_time[next]=max(max_time[next], max_time[q.front()]+time[next]);
-                    indegree[next]--;
-                    if(indegree[next]==0){
-                        q.push(next);
-                    }
-                }
-                q.pop();
-            }
-        }
-        return *max_element(max_time.begin(),max_time.end());
+int minimumTime(int n, vector<vector<int>>& relations, vector<int>& time) {
+    // topological sort + dp;
+    vector<int> indegree(n);
+    vector<int> max_time=time;
+    vector<vector<int>> graph(n);
+    for(const auto& edge: relations){
+        indegree[edge[1]-1]++;
+        graph[edge[0]-1].push_back(edge[1]-1);
     }
-};
+    queue<int> q;
+    for(int i=0;i<n;i++){
+        if(indegree[i]==0){
+            q.push(i);
+        }
+    }
+    int res=0;
+    while(!q.empty()){
+        int m=q.size();
+        for(int i=0;i<m;i++){
+            for(const auto& next: graph[q.front()]){
+                max_time[next]=max(max_time[next], max_time[q.front()]+time[next]);
+                indegree[next]--;
+                if(indegree[next]==0){
+                    q.push(next);
+                }
+            }
+            q.pop();
+        }
+    }
+    return *max_element(max_time.begin(),max_time.end());
+}
