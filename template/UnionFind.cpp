@@ -8,14 +8,14 @@ public:
         for(int i=0;i<n+1;i++)
             root[i]=i;
     }
-    //Union
+    //Union log(N)
     bool Union(int u,int v){
         int root_u=findroot(u),root_v=findroot(v);
         if(root_u==root_v) return false;
         root[root_u]=root_v;
         return true;
     }
-    //find root
+    //find root log(N)
     int findroot(int u){
         //是if不是while！！多次犯错啦。if+recursive，不需要loop
         if(u!=root[u])
